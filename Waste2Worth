@@ -1,0 +1,22 @@
+workflows:
+  android-debug-apk:
+    name: Build Waste2Worth Debug APK
+    max_build_duration: 30
+    environment:
+      vars:
+        JAVA_VERSION: 17
+      java: 17
+      android: latest
+    scripts:
+      - name: Install dependencies
+        script: |
+          chmod +x gradlew
+          ./gradlew dependencies
+      - name: Build Debug APK
+        script: ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/app-debug.apk
+    publishing:
+      email:
+        recipients:
+          - your_email@example.com
